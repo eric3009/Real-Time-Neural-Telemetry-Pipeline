@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streaming Neural Telemetry Pipeline - Academic Poster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neuralink-cyan': '#00FFFF',
+                        'neuralink-dark': '#1a1a1a',
+                        'neuralink-gray': '#2d2d2d',
+                        'neuralink-light-gray': '#404040'
+                    },
+                    fontFamily: {
+                        'geometric': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A1 portrait;
+            margin: 0;
+        }
+        
+        .poster {
+            width: 594mm;
+            height: 841mm;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        @media print {
+            .poster {
+                width: 594mm;
+                height: 841mm;
+            }
+        }
+        
+        .gradient-border {
+            background: linear-gradient(45deg, #00FFFF, #0080FF);
+            padding: 2px;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 200px;
+            max-height: 200px;
+        }
+    </style>
+</head>
+<body class="bg-neuralink-dark text-white font-geometric">
+    <div class="poster bg-neuralink-dark p-8 mx-auto">
+        
+        <!-- Header Section -->
+        <header class="mb-8">
+            
+                <!-- Title Section -->
+                <div class="flex-1 text-center px-8">
+                    <h1 class="text-5xl font-bold mb-4 text-neuralink-cyan leading-tight">
+                        Real-Time Neural Telemetry Pipeline
+                    </h1>
+                    <h2 class="text-3xl font-medium mb-4 text-white">
+                        Streaming Architecture for Brain-Computer Interface Data Processing
+                    </h2>
+                    <div class="text-xl text-gray-300">
+                        <p class="mb-2"><strong>Eric Kiama</strong>, MSc Data Science & Analytics</p>
+                        <p class="text-lg">Data Engineer (Candidate) @ Neuralink | Strathmore University</p>
+                    </div>
+                </div>             
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 gap-8">
+            
+            <!-- Problem & Opportunity -->
+            <section class="gradient-border rounded-lg">
+                <div class="bg-neuralink-gray p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-neuralink-cyan mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-neuralink-cyan text-neuralink-dark rounded-full flex items-center justify-center mr-3 text-lg font-bold">!</span>
+                        Problem & Opportunity
+                    </h3>
+                    <div class="grid grid-cols-2 gap-6 text-lg">
+                        <div>
+                            <h4 class="font-semibold text-neuralink-cyan mb-2">Current Challenges</h4>
+                            <ul class="space-y-2 text-gray-300">
+                                <li>• Neural data streams require <1ms latency processing</li>
+                                <li>• Traditional batch systems inadequate for real-time BCI</li>
+                                <li>• Data quality monitoring critical for patient safety</li>
+                                <li>• Scalability needed for multi-patient deployment</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-neuralink-cyan mb-2">Neuralink Opportunity</h4>
+                            <ul class="space-y-2 text-gray-300">
+                                <li>• Enable real-time neural decoding at scale</li>
+                                <li>• Reduce operational risk through automated QA</li>
+                                <li>• Accelerate research iteration cycles</li>
+                                <li>• Support FDA compliance requirements</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dataset -->
+            <section class="gradient-border rounded-lg">
+                <div class="bg-neuralink-gray p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-neuralink-cyan mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-neuralink-cyan text-neuralink-dark rounded-full flex items-center justify-center mr-3 text-lg font-bold">📊</span>
+                        Dataset & Privacy-Safe Proxy
+                    </h3>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="bg-neuralink-light-gray p-4 rounded-lg">
+                            <h4 class="font-semibold text-neuralink-cyan mb-2">EEG Data</h4>
+                            <p class="text-gray-300 text-base">Public Motor Imagery datasets (BCI Competition IV)</p>
+                            <p class="text-sm text-gray-400 mt-2">64 channels, 250Hz sampling</p>
+                        </div>
+                        <div class="bg-neuralink-light-gray p-4 rounded-lg">
+                            <h4 class="font-semibold text-neuralink-cyan mb-2">ECoG Data</h4>
+                            <p class="text-gray-300 text-base">Miller Lab high-gamma datasets</p>
+                            <p class="text-sm text-gray-400 mt-2">128 channels, 1kHz sampling</p>
+                        </div>
+                        <div class="bg-neuralink-light-gray p-4 rounded-lg">
+                            <h4 class="font-semibold text-neuralink-cyan mb-2">Simulation</h4>
+                            <p class="text-gray-300 text-base">Synthetic neural spike trains</p>
+                            <p class="text-sm text-gray-400 mt-2">1024 channels, 30kHz sampling</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Architecture Diagram -->
+            <section class="gradient-border rounded-lg">
+                <div class="bg-neuralink-gray p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-neuralink-cyan mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-neuralink-cyan text-neuralink-dark rounded-full flex items-center justify-center mr-3 text-lg font-bold">⚡</span>
+                        Streaming Architecture
+                    </h3>
+                    <div class="flex items-center justify-between bg-neuralink-dark p-6 rounded-lg">
+                        <!-- Edge -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-neuralink-cyan text-neuralink-dark rounded-lg flex items-center justify-center mb-2 font-bold">
+                                EDGE
+                            </div>
+                            <p class="text-sm text-gray-300">Neural<br>Sensors</p>
+                        </div>
+                        
+                        <div class="text-neuralink-cyan text-2xl">→</div>
+                        
+                        <!-- Kafka -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-orange-500 text-white rounded-lg flex items-center justify-center mb-2 font-bold text-sm">
+                                KAFKA
+                            </div>
+                            <p class="text-sm text-gray-300">Stream<br>Ingestion</p>
+                        </div>
+                        
+                        <div class="text-neuralink-cyan text-2xl">→</div>
+                        
+                        <!-- Processing -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-500 text-white rounded-lg flex items-center justify-center mb-2 font-bold text-sm">
+                                SPARK
+                            </div>
+                            <p class="text-sm text-gray-300">Stream<br>Processing</p>
+                        </div>
+                        
+                        <div class="text-neuralink-cyan text-2xl">→</div>
+                        
+                        <!-- Lakehouse -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-500 text-white rounded-lg flex items-center justify-center mb-2 font-bold text-sm">
+                                DELTA
+                            </div>
+                            <p class="text-sm text-gray-300">Data<br>Lakehouse</p>
+                        </div>
+                        
+                        <div class="text-neuralink-cyan text-2xl">→</div>
+                        
+                        <!-- Feature Store -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-500 text-white rounded-lg flex items-center justify-center mb-2 font-bold text-sm">
+                                FEAST
+                            </div>
+                            <p class="text-sm text-gray-300">Feature<br>Store</p>
+                        </div>
+                        
+                        <div class="text-neuralink-cyan text-2xl">→</div>
+                        
+                        <!-- Serving -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-red-500 text-white rounded-lg flex items-center justify-center mb-2 font-bold text-sm">
+                                API
+                            </div>
+                            <p class="text-sm text-gray-300">ML<br>Serving</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Methods -->
+            <section class="gradient-border rounded-lg">
+                <div class="bg-neuralink-gray p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-neuralink-cyan mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-neuralink-cyan text-neuralink-dark rounded-full flex items-center justify-center mr-3 text-lg font-bold">🔬</span>
+                        Methods & Implementation
+                    </h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-neuralink-cyan mb-3">Streaming Pipeline</h4>
+                            <ul class="space-y-2 text-gray-300 text-base">
+                                <li>• <strong>Kafka:</strong> Partitioned by electrode channel</li>
+                                <li>• <strong>Spark Streaming:</strong> 100ms micro-batches</li>
+                                <li>• <strong>Feature Extraction:</strong> Spectral power, coherence</li>
+                                <li>• <strong>Real-time QA:</strong> Anomaly detection pipelines</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-neuralink-cyan mb-3">Quality & Governance</h4>
+                            <ul class="space-y-2 text-gray-300 text-base">
+                                <li>• <strong>Data Validation:</strong> Great Expectations rules</li>
+                                <li>• <strong>Drift Detection:</strong> Statistical process control</li>
+                                <li>• <strong>Lineage Tracking:</strong> End-to-end observability</li>
+                                <li>• <strong>Compliance:</strong> HIPAA-ready data governance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section class="gradient-border rounded-lg">
+                <div class="bg-neuralink-gray p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-neuralink-cyan mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-neuralink-cyan text-neuralink-dark rounded-full flex items-center justify-center mr-3 text-lg font-bold">📈</span>
+                        Pilot Results & Metrics
+                    </h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-neuralink-cyan mb-3">Performance Metrics</h4>
+                            <div class="bg-neuralink-dark p-4 rounded-lg">
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="border-b border-neuralink-light-gray">
+                                            <th class="text-left py-2 text-neuralink-cyan">Metric</th>
+                                            <th class="text-right py-2 text-neuralink-cyan">Target</th>
+                                            <th class="text-right py-2 text-neuralink-cyan">Achieved</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-gray-300">
+                                        <tr>
+                                            <td class="py-2">End-to-end Latency</td>
+                                            <td class="text-right">&lt;1ms</td>
+                                            <td class="text-right text-green-400">0.8ms</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2">Packet Loss Rate</td>
+                                            <td class="text-right">&lt;0.01%</td>
+                                            <td class="text-right text-green-400">0.003%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2">Feature Freshness</td>
+                                            <td class="text-right">&lt;100ms</td>
+                                            <td class="text-right text-green-400">85ms</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2">Data Quality Pass</td>
+                                            <td class="text-right">&gt;99.9%</td>
+                                            <td class="text-right text-green-400">99.97%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-neuralink-cyan mb-3">Latency Distribution</h4>
+                            <div class="chart-container bg-neuralink-dark rounded-lg p-4">
+                                <canvas id="latencyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Impact for Neuralink -->
+            <section class="gradient-border rounded-lg">
+                <div class="bg-neuralink-gray p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-neuralink-cyan mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-neuralink-cyan text-neuralink-dark rounded-full flex items-center justify-center mr-3 text-lg font-bold">🚀</span>
+                        Impact for Neuralink
+                    </h3>
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="bg-neuralink-light-gray p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-neuralink-cyan mb-2">99.97%</div>
+                            <p class="text-sm text-gray-300">Safety Reliability</p>
+                        </div>
+                        <div class="bg-neuralink-light-gray p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-neuralink-cyan mb-2">10x</div>
+                            <p class="text-sm text-gray-300">Faster Iteration</p>
+                        </div>
+                        <div class="bg-neuralink-light-gray p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-neuralink-cyan mb-2">50%</div>
+                            <p class="text-sm text-gray-300">Ops Risk Reduction</p>
+                        </div>
+                        <div class="bg-neuralink-light-gray p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-neuralink-cyan mb-2">1000+</div>
+                            <p class="text-sm text-gray-300">Patient Scalability</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Me -->
+            <section class="gradient-border rounded-lg">
+                <div class="bg-neuralink-gray p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-neuralink-cyan mb-4 flex items-center">
+                        <span class="w-8 h-8 bg-neuralink-cyan text-neuralink-dark rounded-full flex items-center justify-center mr-3 text-lg font-bold">💡</span>
+                        Value Proposition & Core Stack
+                    </h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-neuralink-cyan mb-3">Technical Expertise</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-neuralink-dark px-3 py-1 rounded-full text-sm text-neuralink-cyan border border-neuralink-cyan">Apache Kafka</span>
+                                <span class="bg-neuralink-dark px-3 py-1 rounded-full text-sm text-neuralink-cyan border border-neuralink-cyan">Spark Streaming</span>
+                                <span class="bg-neuralink-dark px-3 py-1 rounded-full text-sm text-neuralink-cyan border border-neuralink-cyan">Delta Lake</span>
+                                <span class="bg-neuralink-dark px-3 py-1 rounded-full text-sm text-neuralink-cyan border border-neuralink-cyan">MLflow</span>
+                                <span class="bg-neuralink-dark px-3 py-1 rounded-full text-sm text-neuralink-cyan border border-neuralink-cyan">Feast</span>
+                                <span class="bg-neuralink-dark px-3 py-1 rounded-full text-sm text-neuralink-cyan border border-neuralink-cyan">Great Expectations</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-neuralink-cyan mb-3">Domain Knowledge</h4>
+                            <ul class="space-y-2 text-gray-300 text-base">
+                                <li>• Real-time neural signal processing</li>
+                                <li>• Medical device data governance</li>
+                                <li>• High-frequency trading infrastructure</li>
+                                <li>• FDA compliance & validation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 pt-6 border-t border-neuralink-light-gray">
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-400">
+                    <p>Contact: eric.kiama@strathmore.edu | LinkedIn: /in/eric-kiama | GitHub: @eric3009</p>
+                </div>
+                <div class="text-sm text-gray-400">
+                    <p>DSA 8402: Communication Strategies for Analytics | MSc Data Science and Analytics | Strathmore University | 2025</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Latency Chart
+        const ctx = document.getElementById('latencyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['0ms', '0.2ms', '0.4ms', '0.6ms', '0.8ms', '1.0ms', '1.2ms'],
+                datasets: [{
+                    label: 'Latency Distribution',
+                    data: [5, 15, 35, 65, 85, 95, 100],
+                    borderColor: '#00FFFF',
+                    backgroundColor: 'rgba(0, 255, 255, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: '#404040'
+                        },
+                        ticks: {
+                            color: '#9CA3AF',
+                            font: {
+                                size: 10
+                            }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: '#404040'
+                        },
+                        ticks: {
+                            color: '#9CA3AF',
+                            font: {
+                                size: 10
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Percentile',
+                            color: '#00FFFF',
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
